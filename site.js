@@ -121,7 +121,7 @@
   }
 
   // Tip button and socials
-  if (KINHAUS.tipUrl && $('tipBtn')) { $('tipBtn').href = KINHAUS.tipUrl; $('tipBtn').hidden = false; if ($('tipSoon')) $('tipSoon').hidden = true; }
+  if (KINHAUS.tipUrl && $('tipBtn')) { $('tipBtn').href = KINHAUS.tipUrl; $('tipBtn').rel = 'noopener noreferrer'; $('tipBtn').hidden = false; if ($('tipSoon')) $('tipSoon').hidden = true; }
   var soc = $('socials');
   if (soc) KINHAUS.socials.forEach(function (x) { var a = document.createElement('a'); a.href = x.url; a.textContent = x.name; a.target = '_blank'; a.rel = 'noopener'; soc.appendChild(a); });
 

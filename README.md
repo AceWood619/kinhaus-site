@@ -7,10 +7,10 @@ Public website for Kinhaus. Source of truth: kinhaus-company/website/index.html 
 - To publish: copy `kinhaus-company/website/index.html` and `website/img/` here, check every `img/` path the page uses exists, commit to `main`.
 
 ## Waitlist, tip jar and social links (added 2026-11-16)
-The page works today with no accounts: the waitlist form opens an email to hello@kinhaushome.com, and the tip button stays hidden behind a "tip jar opens soon" line.
-To switch them on, edit the `KINHAUS` block near the bottom of `index.html`:
+The page works today with no accounts: the waitlist form opens an email to hello@kinhaushome.com. The Ko-fi tip page is live at `https://ko-fi.com/kinhaushome`.
+To switch waitlist or socials on, edit the `KINHAUS` block at the top of `site.js`:
 - `waitlistAction`: the form action URL from the email-list service (for Kit: the form's `.../subscriptions` URL; the email field is already named `email_address`). The form then posts straight to the list.
-- `tipUrl`: the tip-jar page link (Ko-fi, Buy Me a Coffee or GitHub Sponsors). The "Chip in" button appears.
+- `tipUrl`: the tip-jar page link (Ko-fi). Header, homepage and Support "Chip in on Ko-fi" links point at the same URL.
 - `socials`: a list like `[{ name: "YouTube", url: "https://..." }]`. Links appear in the "Spread the word" card.
 - Name the email-list provider on `privacy.html` once one is chosen.
 
@@ -31,3 +31,8 @@ Copy rules for anything about money: tips are gifts to a for-profit company, nev
 - `results.json` drives the public results page. Update it as survey emails arrive: `{"updated", "responses", "questions":[{"label","multi","counts":{option:n}}], "quotes":[...only from people who ticked permission...], "changes":[...]}`.
 - Source and generator live in Claude's workspace build (build.py); keep orvyn-company/website in sync.
 - Previous version tagged `live-before-v5`.
+
+## v5.1: prominent Ko-fi tip links
+- Support page: the "Chip in" card is first, above the waitlist card, and the button is a direct Ko-fi link.
+- Homepage hero and the shared header (desktop + mobile) include a "Chip in on Ko-fi" button to `https://ko-fi.com/kinhaushome` (`target="_blank" rel="noopener noreferrer"`). No Ko-fi widget or third-party script.
+- This public repo is the published site. README still names `kinhaus-company/website` as the earlier source of truth, and v5 notes that `build.py` generates the pages. If those still exist in Claude's workspace, copy these HTML/CSS/JS changes there so `kinhaus-company/website` stays in sync.
